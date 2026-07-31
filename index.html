@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title> Rahul Padwani's Portfolio</title>
+    <title>Rahul Padwani's Portfolio</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
@@ -53,60 +53,84 @@
 
 .skill-mf .progress .progress-bar {
   height: .7rem;
-  background-color: #ffbd39;
+  background-color: #64ffda;
 }
 
 
 /* Animation styles */
 #typing-animation {
-  position: relative;
   font-size: 30px;
   font-weight: bold;
   color: rgb(255, 255, 255);
-  overflow: hidden;
   white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
 }
 
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
+/* blinking cursor after the typed text */
+#typing-animation::after {
+  content: "|";
+  margin-left: 4px;
+  color: #64ffda;
+  animation: blink-cursor 0.8s step-end infinite;
 }
 
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
+@keyframes blink-cursor {
+  50% {
+    opacity: 0;
   }
 }
 
 
-/* project image zoom effect */
+/* project image zoom effect: zoom an inner layer so the
+   image stays clipped inside the tile instead of growing
+   over the card text below it */
 
 .zoom-effect {
+  position: relative;
   overflow: hidden;
-  transition: transform 0.3s ease-out;
 }
 
-.zoom-effect:hover {
+.zoom-effect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease-out;
+}
+
+.zoom-effect:hover::before {
   transform: scale(1.1);
+}
+
+
+/* gradient tile for project cards without a screenshot */
+
+.proj-gradient {
+  background-image: linear-gradient(135deg, #0a192f 0%, #112240 60%, #64ffda 170%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proj-gradient span {
+  position: relative;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #64ffda;
+  text-align: center;
+}
+
+.proj-gradient-alt {
+  background-image: linear-gradient(135deg, #0a192f 0%, #112240 60%, #a78bfa 170%);
+}
+
+.proj-gradient-alt span {
+  color: #a78bfa;
 }
 
 
@@ -161,10 +185,10 @@
 
 						// Create an array of typing text
 						const typingTexts = [
-						'Data Analyst  ',
-						'Data Engineer ',
-						'Data Scientist ',
-						'AI/ML Enthusiast ',
+						'Data Analyst',
+						'Data Engineer',
+						'Data Scientist',
+						'AI/ML Enthusiast',
 						];
 
 						// Create a function to display the typing animation for a given text
@@ -173,14 +197,14 @@
 						for (let i = 0; i < text.length; i++) {
 							setTimeout(() => {
 							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
+							}, i * 150);
 						}
 
-						// Once the animation is complete, reset the text and start over
+						// Pause on the completed word, then reset and start the next one
 						setTimeout(() => {
 							typingAnimationElement.textContent = '';
 							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
+						}, text.length * 150 + 2000);
 						}
 
 						// Start the typing animation loop
@@ -190,7 +214,7 @@
 
 						<br>
 						<br>
-			            <h2>Data Scientist</h2>
+			            <h2>Data Engineer</h2>
 						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
 						<!-- <br> -->
 			            <p><a href="https://www.linkedin.com/in/rahulpadwani/" class="btn btn-primary py-3 px-4">LinkedIn</a> 
@@ -223,9 +247,9 @@
 									<div class="col-sm-6 col-md-7">
 									  <div class="about-info">
 										<p><span class="title-s">Name: </span> <span>Rahul Padwani</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Data Scientist</span></p>
-										<p><span class="title-s">Experience: </span> <span>5 Years</span></p>
-										<p><span class="title-s">Address: </span> <span>Cleveland, OH</span></p>
+										<p><span class="title-s">Job Role: </span> <span>Data Engineer</span></p>
+										<p><span class="title-s">Experience: </span> <span>5+ Years</span></p>
+										<p><span class="title-s">Address: </span> <span>Fort Worth, TX</span></p>
 									  </div>
 									</div>
 								  </div>
@@ -273,7 +297,7 @@
 								<h1 class="big">About</h1>
 								<h2 class="mb-4">About Me</h2>
 								
-								<p>A passionate data scientist with expertise in machine learning, data analytics, and business intelligence, dedicated to transforming 
+								<p>A passionate data professional with expertise in data engineering, machine learning, and business intelligence, dedicated to transforming 
 									complex data into actionable insights. With experience in building high-accuracy AI models, optimizing time-series forecasting, and 
 									automating data pipelines, the focus remains on enhancing operational efficiency and driving business impact. Having worked across 
 									industries in roles that involved predictive modeling, data visualization, and cloud technologies, there is a strong commitment 
@@ -284,8 +308,9 @@
 									<!-- <li class="d-flex"><span>Domain:</span> <span>Retail, Ecommerce, BFSI &amp; Digital Marketing</span></li> -->
 									<li class="d-flex"><span>Education:</span> <span>Master of Science in Computer Science </span></li>
 									<li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-									<li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI, Looker &amp; Tableau</span></li>
-									<li class="d-flex"><span>Other Skills:</span> <span>Cloud, PySpark, Excel, Git, JIRA, Google Analytics &amp; SEO</span></li>
+									<li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI &amp; Tableau</span></li>
+									<li class="d-flex"><span>Frameworks:</span> <span>Agile, Scrum &amp; Lean Six Sigma</span></li>
+									<li class="d-flex"><span>Other Skills:</span> <span>Python, SQL, R, React JS, Salesforce, Git, Postman &amp; Excel</span></li>
 									<li class="d-flex"><span>Interest:</span> <span>Traveling, Content Creation, Event Management</span></li>
 									
 								</ul>
@@ -317,7 +342,7 @@
           <div class="col-md-10 heading-section text-center ftco-animate">
           	<h1 class="big big-2">Resume</h1>
             <h2 class="mb-4">Resume</h2>
-            <p>Experienced Senior Data Analyst with over three years of expertise in leveraging data-driven insights to shape business strategies. Skilled in data science, statistical analysis, machine learning algorithms, and project management, with a strong track record of optimizing processes and enhancing decision-making through advanced analytics.</p>
+            <p>Data professional with over five years of experience spanning data engineering, data science, and AI engineering. Skilled in building predictive models, automated data pipelines, and production-ready AI solutions, with a strong track record of translating complex data into measurable business outcomes.</p>
           </div>
         </div>
 
@@ -330,66 +355,59 @@
 		<div class="row">
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">2023-2024</span>
-						<h2>Global Ambasador-Media Analyst</h2>
-						<span class="position">Cleveland State Global</span>
-						<p class="mt-4">Cleveland State Global, a partnership between CSU and Shorelight, offers international students specialized admissions, academic support, and career development opportunities. 
+						<span class="date">Mar 2026 - Present</span>
+						<h2>Data Engineer</h2>
+						<span class="position">Williams Signal, Fort Worth, TX</span>
+						<div class="mt-4">
 							<ul>
-								<li>Produced and Curated over 80 video series showcasing campus events and student achievements, resulting in a 70% increase in engagement and fostering community growth</li>
-								<li>Streamlined orientation processes for international students, welcomed over 700 international students in Fall 23 reducing onboarding time
-									through better communication and increasing student satisfaction scores by 95%</li>
+								<li>Developed and managed API integrations for payroll portals using FileMaker, alongside executing various front-end and back-end internal upgrades.</li>
+								<li>Led a social media campaign for a newly launched academy, achieving 20K+ organic impressions in 3 days through a targeted strategy.</li>
+								<li>Implemented a secure, internal custom-built AI tool for employees, incorporating usage restrictions to ensure compliance with company policies.</li>
 							</ul>
-						</p>
+						</div>
 					</div>
 
 				</div>
 
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">2022-2023</span>
-						<h2>Senior Data Analyst</h2>
-						<span class="position">Adani Ports and SEZ Ltd</span>
-						<p class="mt-4">Adani Ports and SEZ Ltd., India’s largest commercial ports operator, manages 13 ports across seven states, handling nearly a quarter of the country’s cargo with advanced infrastructure and connectivity.
+						<span class="date">Jan 2026 - Mar 2026</span>
+						<h2>AI Engineer</h2>
+						<span class="position">Techsara Solutions, Frisco, TX</span>
+						<div class="mt-4">
 							<ul>
-								<li>Optimized financial analysis of Ship Reports for 70+ vessels by cleaning and structuring data, enhancing budget maintenance key
-									performance indicators (KPIs), and improving user-friendliness by 15% , contributing to sustainable business growth.</li>
-								<li>Led a solution development team for centralized data storage and real-time ship monitoring, optimizing maintenance tracking and
-									providing sustainable transportation solutions.</li>
+								<li>Managed the full product lifecycle for production-ready telecom AI solutions, leveraging LLMs, RAG, FastAPI &amp; AWS to enhance customer service and network operations with scalable, secure deployment.</li>
+								<li>Translated complex AI models into measurable business outcomes, designing and implementing monitoring for AI performance to achieve quantifiable improvements in operational efficiency and customer experience.</li>
 							</ul>
-						</p>
+						</div>
 					</div>
 
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">2021-2022</span>
+						<span class="date">Feb 2025 - Jan 2026</span>
 						<h2>Data Scientist</h2>
-						<span class="position">Sri Sri Tech</span>
-						<p class="mt-4">Srisritech India Pvt. Ltd., part of the SST global network, provides consulting in finance, technology, operations, governance, risk, and internal audit.
+						<span class="position">Quest Consulting, Dallas, TX</span>
+						<div class="mt-4">
 							<ul>
-								<li>Enhanced the ARIMA model by 10% through hyperparameter tuning, resulting in more data quality and accurate time series forecasting for
-									the client’s business planning.</li>
-								<li>Designed workflow orchestration tools using Apache Airflow to automate data pipelines, reducing manual interventions and improving
-									operational efficiency.</li>
-								<li>Managed the creation, modification and presentation of monthly reports, reducing reporting time by 25% and improving decision-making.</li>
+								<li>Developed and deployed predictive models using Docker and Apache Airflow, resulting in a 75% reduction in production errors and increased efficiency.</li>
+								<li>Built interactive Power BI dashboards to translate complex model insights into actionable business strategies, collaborating with stakeholders to achieve a 22% increase in customer retention.</li>
 							</ul>
-						</p>
+						</div>
 					</div>
 
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">2020-2021</span>
-						<h2>Senior Data Analyst</h2>
-						<span class="position">Eclerx</span>
-						<p class="mt-4">eClerx is a multinational IT consulting and outsourcing company specializing in business process management, automation, and analytics, publicly listed on India's stock exchanges.
+						<span class="date">May 2023 - Dec 2024</span>
+						<h2>Social Media Analyst</h2>
+						<span class="position">Cleveland State Global, Cleveland, OH</span>
+						<div class="mt-4">
 							<ul>
-								<li>Designed and maintained sales dashboards and reports, improving overall performance in MS excel using vlookp pivot table and vba .</li>
-								<li>Implemented workflow automation for the weekly marketing report process in Power BI by scheduling data uploads and integrating Toad
-									plug-ins, reducing manual reporting efforts by 40%.</li>
-								<li>Optimized SQL queries for back-end data in multiple ad-hoc reports, verify accurate data visualization and reduce processing time.</li>
+								<li>Engineered predictive models (Logistic Regression, Neural Networks) on historical event data, boosting CSU Global's initiative participation by 67% and minimizing engagement risks.</li>
+								<li>Produced over 80 video features on campus events, managing content creation and editing, which boosted marketing engagement by 70% and strengthened student connection.</li>
 							</ul>
-						</p>
+						</div>
 					</div>
 
 				</div>
@@ -407,10 +425,10 @@
 			<div class="row">
     			<div class="col-md-6">
     				<div class="resume-wrap ftco-animate">
-    					<span class="date">2023-2024</span>
+    					<span class="date">2023 - Dec 2024</span>
     					<h2>Master of Science in Computer Science</h2>
-    					<span class="position">Cleveland State University</span>
-    					<!-- <p class="mt-4">Grade: First class distinction.</p> -->
+    					<span class="position">Cleveland State University, Cleveland, OH</span>
+    					<p class="mt-4">Awards: Best Student Leader for enhancing cultural diversity on campus &amp; Best Student Event of the Year 2024.</p>
     				</div>
     			</div>
 
@@ -426,7 +444,7 @@
 
     		<div class="row justify-content-center mt-5">
     			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="https://drive.google.com/file/d/1f6SXB1GB_730GP2lASYm3jzuFhI_OTm0/view?usp=sharing" class="btn btn-primary py-4 px-5">Download CV</a></p>
+    				<p><a href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf" class="btn btn-primary py-4 px-5">Download CV</a></p>
     			</div>
     		</div>
     	</div>
@@ -444,7 +462,7 @@
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2">Projects</h1>
             <h2 class="mb-4">Projects</h2>
-            <p>Below are my some work based on Data Science projects on SQL, Python, Power BI & ML.</p>
+            <p>Below is some of my work across Data Science, AI, SQL, Python, Power BI &amp; ML.</p>
           </div>
         </div>
         <div class="row d-flex">
@@ -455,7 +473,7 @@
               <div class="text mt-3 float-right d-block">
 
                 <h3 class="heading"><a href="https://github.com/rahulpadwani/IOIT">Cherry Tone - Internet Of intelligence things</a></h3>
-                <p>Developed a facial recognition system on Raspberry Pi that enables seamless communication between heterogeneous IoT devices through a central server, allowing data sharing and collaborative task execution.</p>
+                <p>Developed a facial recognition system on Raspberry Pi that enables seamless communication between heterogeneous IoT devices through a central server, allowing data sharing and collaborative task execution. <a href="https://ieeexplore.ieee.org/document/9156032">Published at IEEE ICESC 2020.</a></p>
               </div>
             </div>
           </div>
@@ -507,19 +525,34 @@
 				</div>
 			  </div>
 			</div>
-		 </div>
-		 <!-- <div class="col-md-4 d-flex ftco-animate">
-			<div class="blog-entry justify-content-end">
-			<a href="https://github.com/rahulpadwani/Credit_card_Fin_dashboard/tree/main" class="block-20 zoom-effect" style="background-image: url('images/proj_6.jpg');">
-			</a>
-			<div class="text mt-3 float-right d-block">
-
-			  <h3 class="heading"><a href="https://github.com/rahulpadwani/Credit_card_Fin_dashboard/blob/main/ccreport.pdf">Credit Card Financial Dashboard</a></h3>
-			  <p>An interactive Credit Card Financial Dashboard using Power BI, SQL, and DAX to uncover insights on revenue, customer behavior, and spending trends.</p>
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="blog-entry justify-content-end">
+				<a href="https://github.com/rahulpadwani/Pluto-AI" class="block-20 zoom-effect proj-gradient">
+					<span>Pluto AI</span>
+				</a>
+				<div class="text mt-3 float-right d-block">
+  
+				  <h3 class="heading"><a href="https://github.com/rahulpadwani/Pluto-AI">Pluto - AI for Accessibility</a></h3>
+				  <p>A multi-modal NVIDIA Nemotron agent for accessibility that minimizes cognitive struggle (dyslexia, ADHD) by transforming complex input into clear checklists, focused summaries, and decoded text in real time via NIM.</p>
+				</div>
+			  </div>
 			</div>
-		  </div>-->
-		</div> 
-	 </div>
+		 </div>
+	<br>
+		<div class="row d-flex justify-content-center">
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="blog-entry justify-content-end">
+				<a href="https://devpost.com/software/exploding-kittens-arcade-edition" class="block-20 zoom-effect proj-gradient proj-gradient-alt">
+					<span>Exploding Kittens</span>
+				</a>
+				<div class="text mt-3 float-right d-block">
+  
+				  <h3 class="heading"><a href="https://devpost.com/software/exploding-kittens-arcade-edition">Exploding Kittens: Arcade Edition</a></h3>
+				  <p>A Python/Pygame "Arcade Edition" of Exploding Kittens featuring complex AI bots powered by Gemini AI, with custom animation logic and a responsive neon retro-arcade UI.</p>
+				</div>
+			  </div>
+			</div>
+		 </div>
 	  </div>
     </section>
 
@@ -595,7 +628,7 @@
           			<span class="icon-map-signs"></span>
           		</div>
           		<h3 class="mb-4">Address</h3>
-	            <p>Cleveland ,USA </p>
+	            <p>Fort Worth, TX, USA</p>
 	          </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex ftco-animate">
@@ -604,7 +637,7 @@
           			<span class="icon-phone2"></span>
           		</div>
           		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://216 370 2490">+ 1 216 370 2490</a></p>
+	            <p><a href="tel:+12163702490">+1 216 370 2490</a></p>
 	          </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex ftco-animate">
@@ -622,7 +655,7 @@
           			<span class="icon-globe"></span>
           		</div>
           		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://drive.google.com/file/d/1f6SXB1GB_730GP2lASYm3jzuFhI_OTm0/view?usp=drive_link">resumelink</a></p>
+	            <p><a href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf">Resume (PDF)</a></p>
 	          </div>
           </div>
 
@@ -645,6 +678,7 @@
 				<br>
 		   </div>
    </div>
+  </div>
  </section>
 
 
@@ -665,7 +699,7 @@
 
 
   <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#64ffda"/></svg></div>
 
 
   <script src="js/jquery.min.js"></script>
