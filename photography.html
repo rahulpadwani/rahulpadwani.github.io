@@ -154,6 +154,17 @@ dialog.lb::backdrop{background:#000}
 
 footer{text-align:center;padding:24px 16px 40px;color:var(--ink-2);font-size:13px}
 
+/* coming soon: remove class "soon" from the main element to show the gallery */
+.soonbox{display:none}
+.soon .stackwrap,.soon .lib,.soon .seg{display:none!important}
+.soon .soonbox{display:grid;place-items:center;gap:18px;text-align:center}
+.frame{width:min(360px,72vw);aspect-ratio:4/5;border-radius:16px;background:#111;position:relative;display:grid;place-items:center;box-shadow:0 20px 50px rgb(0 0 0/.55),inset 0 0 0 1px var(--line);overflow:hidden}
+.frame::before,.frame::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:repeating-linear-gradient(transparent 0 10px,rgb(255 255 255/.16) 10px 22px,transparent 22px 30px)}
+.frame::before{left:10px}.frame::after{right:10px}
+.frame strong{font:400 clamp(44px,7vw,64px)/.95 var(--serif)}
+.frame strong em{display:block;font-style:italic;color:var(--ink-2)}
+.soonbox p{color:var(--ink-2);font-size:15px;max-width:26em}
+
 @media(prefers-reduced-motion:reduce){
  .grain{animation:none}
  .js .intro{display:none}
@@ -177,7 +188,7 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--ink-2);font-size:13p
   <span class="name">Rahul Padwani</span>
 </header>
 
-<main>
+<main class="soon">
   <section class="stage" id="stage">
     <div class="copy">
       <h2>Behind the <em>camera</em></h2>
@@ -190,6 +201,10 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--ink-2);font-size:13p
     <div class="stackwrap">
       <button class="stack" id="stack" type="button" aria-label="Open the album"></button>
       <p class="tap" id="tapline">Tap the photo to open the album</p>
+    </div>
+    <div class="soonbox">
+      <div class="frame"><strong>Coming <em>soon</em></strong></div>
+      <p>I'm gathering my photos and videos for this page. Until then, my latest work is on YouTube and Instagram.</p>
     </div>
   </section>
 
