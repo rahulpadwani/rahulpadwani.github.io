@@ -1,721 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Rahul Padwani's Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-
-    <link rel="stylesheet" href="css/aos.css">
-
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-
-
-
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Padwani · Data Engineer and Data Scientist</title>
+<meta name="claude:search" content="A personal portfolio laid out as an analyst's desk on graph paper: a terminal window with a live chart, a printed receipt of results, an ID badge, a sticky note and a forecast sketch that can all be dragged around, then a project file browser, index-card career timeline, label-tape toolkit and a postcard for contact, plus a film strip linking to a photography page. Warm paper with blue ink, and a dark desk at night. Also called a resume site or data science portfolio.">
+<meta name="description" content="Rahul Padwani is a data engineer and data scientist in Fort Worth, TX. Predictive models, time-series forecasting, production data pipelines and AI tools, with results from each project.">
+<link rel="canonical" href="https://rahulpadwani.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://rahulpadwani.github.io/">
+<meta property="og:title" content="Rahul Padwani · Data Engineer and Data Scientist">
+<meta property="og:description" content="Predictive models, time-series forecasting, production data pipelines and AI tools.">
+<meta property="og:image" content="https://rahulpadwani.github.io/assets/rahul.webp">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f4f1ea">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Rahul Padwani","jobTitle":"Data Engineer","url":"https://rahulpadwani.github.io/","image":"https://rahulpadwani.github.io/assets/rahul.webp","address":{"@type":"PostalAddress","addressLocality":"Fort Worth","addressRegion":"TX","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Cleveland State University"},{"@type":"CollegeOrUniversity","name":"Gujarat Technological University"}],"knowsAbout":["Machine learning","Time-series forecasting","Statistical modelling","Data engineering","Apache Airflow","SQL","Python","Power BI","Large language models"],"sameAs":["https://github.com/rahulpadwani","https://www.linkedin.com/in/rahulpadwani/","https://www.youtube.com/@rahulpadwani"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light dark;
+--desk:light-dark(#f4f1ea,#191714);
+--grid:light-dark(rgb(176 160 132/.22),rgb(255 240 210/.06));
+--ink:light-dark(#1d1b18,#efe9de);
+--ink-2:light-dark(#625c52,#b3ab9d);
+--paper:#fbf9f4;
+--paper-ink:#1d1b18;
+--paper-2:#625c52;
+--paper-line:#e4ddd0;
+--accent:light-dark(#2457d6,#7ea2ff);
+--blue:#2457d6;
+--orange:#e8590c;
+--soft:#cfc8ba;
+--note:#ffe07a;
+--manila:#e9cf96;
+--tape-bg:#1d1b18;
+--shadow:light-dark(rgb(60 45 25/.16),rgb(0 0 0/.5));
+--serif:"Instrument Serif",Georgia,serif;
+--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+--hand:Caveat,"Comic Sans MS",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background-color:var(--desk);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:400;overflow-wrap:break-word;text-wrap:balance}
+h2{font:400 clamp(40px,5.4vw,72px)/1 var(--serif);letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(48px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--ink-2);max-width:36em;font-size:17px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(24px,4vw,44px)}
 
-/*======================================
-//--//-->   ABOUT
-======================================*/
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--desk) 86%,transparent);backdrop-filter:blur(8px)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:60px;padding-inline:max(5vw,16px)}
+.mark{font:400 24px/1 var(--serif);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;color:var(--ink-2);padding:10px 12px;border-radius:999px;font-size:15px}
+nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--desk);text-decoration:none;font-weight:500;font-size:15px;border:0;cursor:pointer;transition:transform .15s}
+.pill:hover{transform:translateY(-1px)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:860px){nav{display:none}}
 
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+/* desk hero */
+.hero{padding:clamp(16px,3vw,32px) max(5vw,16px) clamp(40px,6vw,80px)}
+.desk{position:relative;max-width:1240px;margin:0 auto;height:min(860px,calc(100dvh - 80px));min-height:720px}
+.obj{position:absolute;--r:0deg;--dx:0px;--dy:0px;transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;filter:drop-shadow(0 10px 18px var(--shadow));touch-action:none;animation:drop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.obj:hover{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) * .3)) scale(1.03);filter:drop-shadow(0 18px 28px var(--shadow))}
+.obj.dragging{transition:none;cursor:grabbing;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) * .3)) scale(1.05)}
+@media(hover:hover) and (pointer:fine) and (min-width:1024px){.obj{cursor:grab}}
+@keyframes drop{from{opacity:0;translate:0 -28px;rotate:calc(var(--r) * -1)}}
+.center{position:absolute;left:50%;top:44%;translate:-50% -50%;width:min(560px,40%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:2;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;translate:-50% calc(-50% + 16px)}}
+.center h1{font:400 clamp(56px,7.4vw,108px)/.92 var(--serif);letter-spacing:-.03em}
+.center h1 em{font-style:italic}
+.center p{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:26em}
+.center .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hint{position:absolute;left:50%;bottom:6px;translate:-50% 0;font:500 22px/1 var(--hand);color:var(--ink-2);white-space:nowrap;animation:rise2 .6s 1.6s both}
+@keyframes rise2{from{opacity:0}}
+
+/* terminal window */
+.win{background:var(--paper);color:var(--paper-ink);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgb(0 0 0/.06)}
+.win-top{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#efeae0;border-bottom:1px solid var(--paper-line);font:13px var(--mono);color:var(--paper-2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#d6cfc1}
+.win-top b{font-weight:500;color:var(--paper-ink);margin-right:auto}
+.seg{display:inline-flex;background:#e4ddd0;border-radius:8px;padding:2px}
+.seg button{font:500 12px var(--sans);border:0;background:none;color:var(--paper-2);min-height:28px;padding:0 10px;border-radius:6px;cursor:pointer;position:relative}
+.seg button::after{content:"";position:absolute;inset:-8px -2px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--paper-ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.win-body{padding:14px 16px 12px}
+.win-body h3{font:500 15px/1.3 var(--sans)}
+.win-body small{display:block;font-size:12px;color:var(--paper-2);margin-top:3px}
+.cols{position:relative;display:flex;align-items:flex-end;height:150px;margin-top:12px;border-bottom:1px solid var(--paper-line)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-inline:2px}
+.col i{width:100%;background:var(--soft);border-radius:3px 3px 0 0;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.col.hi i{background:var(--blue)}
+.col b{font:500 10.5px var(--mono);margin-bottom:3px;color:var(--paper-2);white-space:nowrap}
+.col.hi b{color:var(--blue)}
+.base{position:absolute;left:0;right:0;border-top:1.5px dashed #9c9486;pointer-events:none}
+.base span{position:absolute;right:0;top:-17px;font:11px var(--mono);color:var(--paper-2);background:var(--paper);padding-left:4px}
+.labs{display:flex;margin-top:5px}.labs span{flex:1;text-align:center;font-size:11px;color:var(--paper-2);white-space:nowrap;overflow:hidden}
+
+/* receipt */
+.receipt{background:var(--paper);color:var(--paper-ink);font:13px/1.65 var(--mono);padding:18px 18px 26px;--cut:8px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--cut)*2) 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--cut)*2) 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat}
+.receipt h3{font:500 14px/1.3 var(--mono);text-align:center}
+.receipt .sub{text-align:center;color:var(--paper-2);font-size:12px}
+.receipt hr{border:0;border-top:1.5px dashed #b9b1a3;margin:10px 0}
+.receipt div{display:flex;justify-content:space-between;gap:12px}
+.receipt div span:last-child{font-weight:500}
+.receipt .tot{font-size:15px}
+.bars{height:30px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--paper-ink) 0 2px,transparent 2px 4px,var(--paper-ink) 4px 5px,transparent 5px 8px,var(--paper-ink) 8px 11px,transparent 11px 12px)}
+
+/* badge */
+.badge{background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:30px 18px 16px;text-align:center;position:relative;width:100%}
+.badge::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:44px;height:8px;border-radius:99px;background:var(--desk);box-shadow:inset 0 1px 2px rgb(0 0 0/.25)}
+.badge img{width:112px;height:112px;border-radius:50%;margin:0 auto 12px;object-fit:cover;object-position:50% 18%;background:#ece6da}
+.badge strong{display:block;font:400 28px/1 var(--serif)}
+.badge span{display:block;font-size:13px;color:var(--paper-2);margin-top:4px}
+.badge .stripe{margin:14px -18px 0;padding:8px;background:var(--blue);color:#fff;font:500 12px var(--mono)}
+
+/* graph scrap */
+.scrap{background-color:#fdfcf8;background-image:linear-gradient(#d9e3f3 1px,transparent 1px),linear-gradient(90deg,#d9e3f3 1px,transparent 1px);background-size:16px 16px;color:var(--paper-ink);padding:14px 14px 10px;clip-path:polygon(0 3%,8% 0,22% 2%,40% 0,58% 2.5%,76% .5%,92% 2%,100% 0,100% 100%,84% 97.5%,66% 100%,47% 98%,28% 100%,12% 97.5%,0 100%)}
+.scrap .hand{font:700 24px/1.05 var(--hand);color:var(--blue)}
+.scrap .hand.small{font-size:20px;font-weight:500}
+.scrap svg{display:block;width:100%;height:130px;margin:4px 0}
+
+/* sticky + folder */
+.note{background:var(--note);color:#3b2f06;padding:20px 18px 22px;font:700 27px/1.05 var(--hand);text-decoration:none;display:block;box-shadow:inset 0 -18px 18px -14px rgb(120 90 0/.18)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;translate:-50% 0;width:70px;height:22px;background:rgb(255 255 255/.55);rotate:-3deg;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.note small{display:block;font:500 13px/1.3 var(--sans);margin-top:10px;color:#5c4a10}
+.folder{display:block;text-decoration:none;color:#3d3220;position:relative;padding-top:20px}
+.folder::before{content:"Projects";position:absolute;top:0;left:14px;padding:3px 16px 6px;background:var(--manila);border-radius:8px 8px 0 0;font:500 13px var(--sans)}
+.folder div{background:var(--manila);border-radius:4px 10px 10px 10px;padding:18px 16px;min-height:110px;background-image:linear-gradient(180deg,rgb(255 255 255/.25),transparent 40%)}
+.folder strong{display:block;font:400 30px/1 var(--serif)}
+.folder span{display:block;font-size:13px;margin-top:6px}
+
+/* film strip */
+.film{display:block;text-decoration:none;background:#141210;color:#f3efe6;padding:14px 10px 10px;border-radius:6px;position:relative}
+.film::before,.film::after{content:"";position:absolute;left:8px;right:8px;height:6px;background:repeating-linear-gradient(90deg,#f4f1ea 0 7px,transparent 7px 14px);opacity:.85}
+.film::before{top:4px}.film::after{bottom:30px}
+.film .frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 14px}
+.film .frames i{aspect-ratio:3/4;border-radius:2px}
+.film .frames i:nth-child(1){background:linear-gradient(160deg,#f6b26b,#e06666 55%,#3d2c4e)}
+.film .frames i:nth-child(2){background:linear-gradient(200deg,#9fc5e8,#3d85c6 55%,#0b2e4f)}
+.film .frames i:nth-child(3){background:linear-gradient(140deg,#b6d7a8,#38761d 60%,#0f2a0a)}
+.film span{display:block;font:700 22px/1 var(--hand);text-align:center}
+
+/* desk positions (desktop) */
+#o-win{left:0;top:5%;width:min(400px,32%);--r:-3deg;--d:.25s}
+#o-rec{right:1%;top:2%;width:min(250px,21%);--r:3.5deg;--d:.4s}
+#o-badge{left:5%;top:57%;width:min(220px,19%);--r:5deg;--d:.55s}
+#o-scrap{right:0;top:54%;width:min(330px,27%);--r:-4deg;--d:.7s}
+#o-note{left:30%;top:73%;width:min(190px,16%);--r:-6deg;--d:.85s}
+#o-folder{left:56%;top:76%;width:min(200px,17%);--r:4deg;--d:1s}
+#o-film{left:41%;top:1%;width:min(220px,18%);--r:-3deg;--d:1.15s}
+
+@media(max-width:1023px){
+ .desk{height:auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+ .center{position:static;translate:none;width:auto;grid-column:1/-1;padding:24px 0 8px;animation:none}
+ .obj{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important;--r:0deg!important}
+ #o-win,#o-scrap{grid-column:1/-1}
+ #o-note{rotate:-2deg}#o-badge{rotate:1.5deg}
+ .hint{display:none}
+}
+@media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}.obj{grid-column:1/-1}#o-badge,#o-note,#o-folder,#o-rec,#o-film{max-width:320px;justify-self:center;width:100%!important}}
+
+/* about + notebook */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.say{font:400 clamp(30px,3.6vw,48px)/1.12 var(--serif);letter-spacing:-.01em}
+.say mark{background:none;color:var(--accent);font-style:italic}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.facts span{border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:999px;padding:6px 13px;font-size:14px}
+.book{background:var(--paper);color:var(--paper-ink);border-radius:6px 14px 14px 6px;padding:26px 24px 22px 48px;position:relative;background-image:linear-gradient(90deg,transparent 34px,#efb9b0 34px 35.5px,transparent 35.5px),repeating-linear-gradient(transparent 0 31px,#dfe6f0 31px 32px);rotate:1.2deg;box-shadow:0 18px 34px var(--shadow)}
+.book .tag{font-size:13px;color:var(--paper-2)}
+.book h3{font:400 30px/1.05 var(--serif);margin:4px 0 16px}
+.cmp{display:grid;gap:12px}
+.cmp-row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:3px 12px;align-items:center}
+.cmp-row>span{grid-row:span 2;font-size:14px}
+.trk{display:flex;align-items:center;gap:8px;height:14px}
+.trk i{height:100%;border-radius:0 4px 4px 0;background:var(--blue)}
+.trk.rf i{background:var(--orange)}
+.trk b{font:500 12px var(--mono)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--paper-2);margin-bottom:14px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.book .margin{font:500 21px/1.15 var(--hand);color:var(--blue);margin-top:16px}
+
+/* projects browser */
+.browser{background:var(--paper);color:var(--paper-ink);border-radius:16px;overflow:hidden;box-shadow:0 24px 48px var(--shadow),0 0 0 1px rgb(0 0 0/.05)}
+.browser .win-top{padding:12px 16px}
+.bwrap{display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr);min-height:520px}
+.side{background:#f3efe6;border-right:1px solid var(--paper-line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-size:15px;cursor:pointer;color:var(--paper-2)}
+.side button:hover{background:#ebe5d9;color:var(--paper-ink)}
+.side button[aria-pressed=true]{background:var(--paper-ink);color:var(--paper)}
+.side button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.side em{font-style:normal;font:12px var(--mono);opacity:.75}
+.list{border-right:1px solid var(--paper-line);overflow:auto;max-height:620px}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:12px;padding:0 16px;align-items:center;font-size:12px;color:var(--paper-2);height:36px;border-bottom:1px solid var(--paper-line);position:sticky;top:0;background:var(--paper)}
+.item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:12px;padding:11px 16px;width:100%;border-bottom:1px solid #f0ebe1;cursor:pointer;align-items:center}
+.item:hover{background:#f6f2ea}
+.item[aria-pressed=true]{background:#e8eefb}
+.item:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.item strong{font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px;min-width:0}
+.item strong span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{display:block;font-size:12px;color:var(--paper-2)}
+.item code{font:500 13px var(--mono);text-align:right;color:var(--paper-ink)}
+.new{flex:none;font:600 11px var(--sans);font-style:normal;color:#fff;background:var(--blue);border-radius:5px;padding:2px 6px}
+.prev{padding:26px 26px 24px;display:flex;flex-direction:column;gap:16px}
+.prev .kind{font-size:13px;color:var(--paper-2)}
+.prev h3{font:400 40px/1 var(--serif);letter-spacing:-.01em}
+.prev p{color:#3f3a33;font-size:15.5px}
+.fig{display:flex;align-items:baseline;gap:12px;padding:14px 16px;border-radius:12px;background:#f3efe6}
+.fig strong{font:500 28px var(--mono);color:var(--blue);white-space:nowrap}
+.fig span{font-size:14px;color:var(--paper-2);line-height:1.3}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:12px/1 var(--mono);padding:6px 8px;border-radius:6px;background:#ece6da;color:#4a443b}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper-ink);color:var(--paper);text-decoration:none;font-size:14px;font-weight:500}
+.links a+a{background:transparent;color:var(--paper-ink);box-shadow:inset 0 0 0 1.5px var(--paper-ink)}
+@media(max-width:900px){
+ .bwrap{grid-template-columns:minmax(0,1fr)}
+ .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--paper-line);padding:10px}
+ .side button{flex:none;gap:10px}
+ .list{border-right:0;max-height:none}
+ .prev{border-top:1px solid var(--paper-line)}
 }
 
-.about-mf .about-img {
-  margin-bottom: 2rem;
+/* experience index cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:18px 18px 20px;background-image:linear-gradient(transparent 52px,#efb9b0 52px 53.5px,transparent 53.5px),repeating-linear-gradient(transparent 0 25px,#e3e9f2 25px 26px);background-position:0 0,0 54px;background-repeat:no-repeat,repeat;box-shadow:0 12px 24px var(--shadow);rotate:var(--r,0deg);transition:rotate .3s,translate .3s}
+.card:hover{rotate:0deg;translate:0 -4px}
+.card .when{font:12px var(--mono);color:var(--paper-2)}
+.card h3{font:400 26px/1.05 var(--serif);margin:4px 0 2px}
+.card .at{font-size:13px;color:var(--paper-2);margin-bottom:18px}
+.card ul{margin:0;padding-left:17px;display:grid;gap:9px;font-size:14.5px;line-height:1.5;color:#3f3a33}
+.card b{font-weight:600;color:var(--paper-ink)}
+.card.now{outline:2px solid var(--blue);outline-offset:-2px}
+.card.now .when{color:var(--blue);font-weight:500}
+
+/* toolkit tapes + education */
+.kit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}}
+.tapes{display:grid;gap:18px}
+.tapes h3{font:500 14px var(--sans);color:var(--ink-2);margin-bottom:8px}
+.tapes p{display:flex;flex-wrap:wrap;gap:8px}
+.tapes p span{background:var(--tape-bg);color:#f4efe4;font:500 13px/1 var(--mono);padding:8px 11px;border-radius:3px;box-shadow:0 2px 0 rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.08);rotate:var(--t,0deg)}
+:root[data-theme=dark] .tapes p span{background:#f4efe4;color:#1d1b18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tapes p span{background:#f4efe4;color:#1d1b18}}
+.edu{display:grid;gap:14px}
+.edu article{background:var(--paper);color:var(--paper-ink);border-radius:10px;padding:18px 20px;box-shadow:0 10px 22px var(--shadow)}
+.edu .when{font:12px var(--mono);color:var(--paper-2)}
+.edu h3{font:400 24px/1.1 var(--serif);margin:4px 0 6px}
+.edu p{font-size:14.5px;color:#4a443b}
+.edu a{color:var(--blue)}
+
+/* postcard */
+.post{max-width:1000px;margin:0 auto;background:var(--paper);color:var(--paper-ink);border-radius:8px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) 1.5px minmax(0,1fr);gap:clamp(20px,4vw,44px);rotate:-1deg;box-shadow:0 26px 50px var(--shadow)}
+.post .rule{background:var(--paper-line)}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr);rotate:0deg}.post .rule{display:none}}
+.post h2{font-size:clamp(40px,5vw,64px)}
+.post .msg{font:500 clamp(24px,2.4vw,30px)/1.2 var(--hand);color:var(--blue);margin-top:18px}
+.stamp{width:86px;height:100px;margin-left:auto;margin-bottom:18px;background:var(--blue);color:#fff;display:grid;place-content:center;text-align:center;font:400 26px/1 var(--serif);padding:8px;outline:4px dotted var(--paper);outline-offset:-3px;rotate:4deg}
+.stamp small{display:block;font:500 11px var(--sans);margin-top:4px;opacity:.85}
+.lines a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:46px;border-bottom:1.5px solid var(--paper-line);text-decoration:none;font-size:15px}
+.lines a span:first-child{color:var(--paper-2);font-size:13px}
+.lines a span:last-child{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.lines a:hover span:last-child{color:var(--blue)}
+.lines a:focus-visible{outline-color:var(--blue)}
+footer{text-align:center;padding:36px 16px 44px;font-size:13px;color:var(--ink-2)}
+
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--paper-ink);color:var(--paper);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:8px;max-width:240px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .obj,.center,.hint{animation:none}
+ .obj,.obj:hover,.card,.card:hover,.col i,.pill{transition:none}
+ .obj:hover{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
+ .card:hover{translate:none}
 }
-
-.about-mf .about-img img {
-  margin-left: 10px;
-}
-
-
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #64ffda;
-}
-
-
-/* Animation styles */
-#typing-animation {
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  white-space: nowrap;
-}
-
-/* blinking cursor after the typed text */
-#typing-animation::after {
-  content: "|";
-  margin-left: 4px;
-  color: #64ffda;
-  animation: blink-cursor 0.8s step-end infinite;
-}
-
-@keyframes blink-cursor {
-  50% {
-    opacity: 0;
-  }
-}
-
-
-/* project image zoom effect: zoom an inner layer so the
-   image stays clipped inside the tile instead of growing
-   over the card text below it */
-
-.zoom-effect {
-  position: relative;
-  overflow: hidden;
-}
-
-.zoom-effect::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: inherit;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.4s ease-out;
-}
-
-.zoom-effect:hover::before {
-  transform: scale(1.1);
-}
-
-
-/* gradient tile for project cards without a screenshot */
-
-.proj-gradient {
-  background-image: linear-gradient(135deg, #0a192f 0%, #112240 60%, #64ffda 170%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.proj-gradient span {
-  position: relative;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #64ffda;
-  text-align: center;
-}
-
-.proj-gradient-alt {
-  background-image: linear-gradient(135deg, #0a192f 0%, #112240 60%, #a78bfa 170%);
-}
-
-.proj-gradient-alt span {
-  color: #a78bfa;
-}
-
-
 </style>
+</head>
+<body>
 
+<header>
+  <div class="bar">
+    <a class="mark" href="#top">Rahul Padwani</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="photography.html">Photography (soon)</a>
+    </nav>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
 
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Rahul Padwani</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="desk" id="desk">
+    <div class="center">
+      <h1>Rahul <em>Padwani</em></h1>
+      <p>Data engineer and data scientist. I build predictive models, forecasts and the pipelines that keep them running.</p>
+      <div class="row">
+        <a class="pill" href="#projects">See my projects</a>
+        <a class="pill ghost" href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
 
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-			  <!-- <li class="nav-item"><a href="#Blogs-section" class="nav-link"><span>Blogs</span></a></li> -->
-			  <!-- <li class="nav-item"><a href="#Certification-section" class="nav-link"><span>Certification</span></a></li> -->
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/bg_1.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Rahul Padwani</span></h1>
-
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'Data Analyst',
-						'Data Engineer',
-						'Data Scientist',
-						'AI/ML Enthusiast',
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 150);
-						}
-
-						// Pause on the completed word, then reset and start the next one
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 150 + 2000);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
-
-						</script>
-
-						<br>
-						<br>
-			            <h2>Data Engineer</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-						<!-- <br> -->
-			            <p><a href="https://www.linkedin.com/in/rahulpadwani/" class="btn btn-primary py-3 px-4">LinkedIn</a> 
-							<a href="https://github.com/rahulpadwani" class="btn btn-white btn-outline-white py-3 px-4">My works</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
-
-
-
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    	<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-				<!-- <div class="row d-flex"> -->
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<!-- Details next to profile image -->
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Rahul Padwani</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Data Engineer</span></p>
-										<p><span class="title-s">Experience: </span> <span>5+ Years</span></p>
-										<p><span class="title-s">Address: </span> <span>Fort Worth, TX</span></p>
-									  </div>
-									</div>
-								  </div>
-
-								<div class="skill-mf">
-									<p class="title-s">Skills</p>
-									<span>SQL</span> <span class="pull-right">95%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>PYTHON</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Data Visualization</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Statistical Analysis</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Machine Learning</span> <span class="pull-right">80%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-								<p>A passionate data professional with expertise in data engineering, machine learning, and business intelligence, dedicated to transforming 
-									complex data into actionable insights. With experience in building high-accuracy AI models, optimizing time-series forecasting, and 
-									automating data pipelines, the focus remains on enhancing operational efficiency and driving business impact. Having worked across 
-									industries in roles that involved predictive modeling, data visualization, and cloud technologies, there is a strong commitment 
-									to leveraging data for informed decision-making. Beyond analytics, interests extend to AI in IoT, aerospace, and content creation, 
-									constantly exploring innovative solutions to real-world challenges.</p>
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>Data Science &amp; Analytics</span></li>
-									<!-- <li class="d-flex"><span>Domain:</span> <span>Retail, Ecommerce, BFSI &amp; Digital Marketing</span></li> -->
-									<li class="d-flex"><span>Education:</span> <span>Master of Science in Computer Science </span></li>
-									<li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-									<li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI &amp; Tableau</span></li>
-									<li class="d-flex"><span>Frameworks:</span> <span>Agile, Scrum &amp; Lean Six Sigma</span></li>
-									<li class="d-flex"><span>Other Skills:</span> <span>Python, SQL, R, React JS, Salesforce, Git, Postman &amp; Excel</span></li>
-									<li class="d-flex"><span>Interest:</span> <span>Traveling, Content Creation, Event Management</span></li>
-									
-								</ul>
-							</div>
-						</div>
-
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p class="mb-4">
-									<span class="number" data-number="30">0</span> <span>+</span>
-									<span>&nbsp; Projects completed</span>
-								</p>
-								<p><a href="https://www.linkedin.com/in/rahulpadwani/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-
-	
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Data professional with over five years of experience spanning data engineering, data science, and AI engineering. Skilled in building predictive models, automated data pipelines, and production-ready AI solutions, with a strong track record of translating complex data into measurable business outcomes.</p>
-          </div>
+    <div class="obj" id="o-win">
+      <div class="win">
+        <div class="win-top">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>response_rate.py</b>
+          <span class="seg" role="group" aria-label="Group by">
+            <button type="button" id="by-month" aria-pressed="true">Month</button>
+            <button type="button" id="by-age" aria-pressed="false">Age</button>
+          </span>
         </div>
-
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Mar 2026 - Present</span>
-						<h2>Data Engineer</h2>
-						<span class="position">Williams Signal, Fort Worth, TX</span>
-						<div class="mt-4">
-							<ul>
-								<li>Developed and managed API integrations for payroll portals using FileMaker, alongside executing various front-end and back-end internal upgrades.</li>
-								<li>Led a social media campaign for a newly launched academy, achieving 20K+ organic impressions in 3 days through a targeted strategy.</li>
-								<li>Implemented a secure, internal custom-built AI tool for employees, incorporating usage restrictions to ensure compliance with company policies.</li>
-							</ul>
-						</div>
-					</div>
-
-				</div>
-
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Jan 2026 - Mar 2026</span>
-						<h2>AI Engineer</h2>
-						<span class="position">Techsara Solutions, Frisco, TX</span>
-						<div class="mt-4">
-							<ul>
-								<li>Managed the full product lifecycle for production-ready telecom AI solutions, leveraging LLMs, RAG, FastAPI &amp; AWS to enhance customer service and network operations with scalable, secure deployment.</li>
-								<li>Translated complex AI models into measurable business outcomes, designing and implementing monitoring for AI performance to achieve quantifiable improvements in operational efficiency and customer experience.</li>
-							</ul>
-						</div>
-					</div>
-
-				</div>
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">Feb 2025 - Jan 2026</span>
-						<h2>Data Scientist</h2>
-						<span class="position">Quest Consulting, Dallas, TX</span>
-						<div class="mt-4">
-							<ul>
-								<li>Developed and deployed predictive models using Docker and Apache Airflow, resulting in a 75% reduction in production errors and increased efficiency.</li>
-								<li>Built interactive Power BI dashboards to translate complex model insights into actionable business strategies, collaborating with stakeholders to achieve a 22% increase in customer retention.</li>
-							</ul>
-						</div>
-					</div>
-
-				</div>
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">May 2023 - Dec 2024</span>
-						<h2>Social Media Analyst</h2>
-						<span class="position">Cleveland State Global, Cleveland, OH</span>
-						<div class="mt-4">
-							<ul>
-								<li>Engineered predictive models (Logistic Regression, Neural Networks) on historical event data, boosting CSU Global's initiative participation by 67% and minimizing engagement risks.</li>
-								<li>Produced over 80 video features on campus events, managing content creation and editing, which boosted marketing engagement by 70% and strengthened student connection.</li>
-							</ul>
-						</div>
-					</div>
-
-				</div>
-			</div>
-
-		<br>
-		<br>
-
-		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-			<div class="row">
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2023 - Dec 2024</span>
-    					<h2>Master of Science in Computer Science</h2>
-    					<span class="position">Cleveland State University, Cleveland, OH</span>
-    					<p class="mt-4">Awards: Best Student Leader for enhancing cultural diversity on campus &amp; Best Student Event of the Year 2024.</p>
-    				</div>
-    			</div>
-
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2016-2020</span>
-    					<h2>Bachelor of Engineering in Computer Science </h2>
-    					<span class="position">Gujarat Technological University</span>
-    					<!-- <p class="mt-4">Grade: First class distinction.</p> -->
-    				</div>
-				</div>
-    		</div>
-
-    		<div class="row justify-content-center mt-5">
-    			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf" class="btn btn-primary py-4 px-5">Download CV</a></p>
-    			</div>
-    		</div>
-    	</div>
-    </section>
-
-   
-	
-	<!-- <a href="https://www.codewars.com/users/rahulpadwani">
-		<img src="https://www.codewars.com/users/rahulpadwani/badges/large?theme=light" alt="Codewars Badge">
-	</a> -->
-
-    <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Projects</h2>
-            <p>Below is some of my work across Data Science, AI, SQL, Python, Power BI &amp; ML.</p>
-          </div>
-        </div>
-        <div class="row d-flex">
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/rahulpadwani/IOIT" class="block-20 zoom-effect" style="background-image: url('images/proj_1.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rahulpadwani/IOIT">Cherry Tone - Internet Of intelligence things</a></h3>
-                <p>Developed a facial recognition system on Raspberry Pi that enables seamless communication between heterogeneous IoT devices through a central server, allowing data sharing and collaborative task execution. <a href="https://ieeexplore.ieee.org/document/9156032">Published at IEEE ICESC 2020.</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/rahulpadwani/BankMarketingPrediction/blob/master/BankMarketPredictionbyRahul.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rahulpadwani/BankMarketingPrediction/blob/master/BankMarketPredictionbyRahul.ipynb">Bank Marketing Prediction</a></h3>
-                <p>Conducted exploratory data analysis and built regression and random forest models to predict marketing campaign success, enabling data-driven optimization of financial institution strategies.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry">
-              <a href="https://github.com/rahulpadwani/Text-to-Image-Stable-diffusion-Project" class="block-20 zoom-effect" style="background-image: url('images/proj_3.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://github.com/rahulpadwani/Text-to-Image-Stable-diffusion-Project">Text-To-Image by Stable Diffusion</a></h3>
-                <p>Implemented a text-to-image generation system using Stable Diffusion in Python, leveraging deep learning for high-quality image synthesis from textual descriptions.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-	<br>
-		<!-- added justify-content-center to center align the last two projects -->
-		<div class="row d-flex justify-content-center">  
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rahulpadwani/Time-Series-Forcasting-Arima-Model/blob/master/Pharma%20Product%20Sales%20Forcasting%20-%20Solution%20.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rahulpadwani/Time-Series-Forcasting-Arima-Model/blob/master/Pharma%20Product%20Sales%20Forcasting%20-%20Solution%20.ipynb">Pharma Product Sales Forecasting</a></h3>
-				  <p>Developed a pharmaceutical sales forecasting model using ARIMA to predict product demand over time, enabling data-driven inventory and supply chain management.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rahulpadwani/Credit_card_Fin_dashboard/tree/main" class="block-20 zoom-effect" style="background-image: url('images/proj_6.png');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rahulpadwani/Credit_card_Fin_dashboard/blob/main/ccreport.pdf">Credit Card Financial Dashboard</a></h3>
-				  <p>An interactive Credit Card Financial Dashboard using Power BI, SQL, and DAX to uncover insights on revenue, customer behavior, and spending trends.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rahulpadwani/Pluto-AI" class="block-20 zoom-effect proj-gradient">
-					<span>Pluto AI</span>
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rahulpadwani/Pluto-AI">Pluto - AI for Accessibility</a></h3>
-				  <p>A multi-modal NVIDIA Nemotron agent for accessibility that minimizes cognitive struggle (dyslexia, ADHD) by transforming complex input into clear checklists, focused summaries, and decoded text in real time via NIM.</p>
-				</div>
-			  </div>
-			</div>
-		 </div>
-	<br>
-		<div class="row d-flex justify-content-center">
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://devpost.com/software/exploding-kittens-arcade-edition" class="block-20 zoom-effect proj-gradient proj-gradient-alt">
-					<span>Exploding Kittens</span>
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://devpost.com/software/exploding-kittens-arcade-edition">Exploding Kittens: Arcade Edition</a></h3>
-				  <p>A Python/Pygame "Arcade Edition" of Exploding Kittens featuring complex AI bots powered by Gemini AI, with custom animation logic and a responsive neon retro-arcade UI.</p>
-				</div>
-			  </div>
-			</div>
-		 </div>
-	  </div>
-    </section>
-
-	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-      <div class="container">
-		<div class="row d-md-flex align-items-center">
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="20">0</strong>
-                <span>Achievements</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="30">0</strong>
-                <span>Projects</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="500">0</strong>
-                <span>Mentored Students</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="14250">0</strong>
-                <span>Community on Instagram</span>
-              </div>
-            </div>
-          </div>
+        <div class="win-body">
+          <h3 id="w-title">March converts at 52%, May at 6.7%</h3>
+          <small id="w-sub">Term-deposit sign-ups by contact month, 45,211 bank customers</small>
+          <div class="cols" id="cols"></div>
+          <div class="labs" id="labs"></div>
         </div>
       </div>
-	
-	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<!-- <div class="container"> -->
-				<div class="row justify-content-center">
-					<div class="col-md-7 ftco-animate text-center">
-						<h2>More projects on<span> Github  </span> </h2>
-						<div class="heading"> <h4> I love to solve business problems &amp; uncover hidden data stories </h4>
-						<br>
-						<p><a href="https://github.com/rahulpadwani" class="btn btn-primary py-3 px-5">GitHub</a></p>
-						</div>
-					</div>
-				</div>
-			<!-- </div> -->
-		</div>
-	</section>
+    </div>
 
+    <div class="obj" id="o-rec" aria-label="Results receipt">
+      <div class="receipt">
+        <h3>RESULTS RECEIPT</h3>
+        <p class="sub">Rahul Padwani · Fort Worth, TX</p>
+        <hr>
+        <div><span>Prod errors</span><span>−75%</span></div>
+        <div><span>Retention</span><span>+22%</span></div>
+        <div><span>Participation</span><span>+67%</span></div>
+        <div><span>Bank model CV</span><span>90.5%</span></div>
+        <div><span>Forecast Oct 19</span><span>17,438</span></div>
+        <div><span>IEEE ICESC</span><span>2020</span></div>
+        <hr>
+        <div class="tot"><span>Years in data</span><span>5+</span></div>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+    </div>
 
+    <div class="obj" id="o-badge">
+      <div class="badge">
+        <img src="assets/rahul.webp" alt="Portrait of Rahul Padwani" width="112" height="112">
+        <strong>Rahul Padwani</strong>
+        <span>Data Engineer</span>
+        <span>MS Computer Science</span>
+        <div class="stripe">Fort Worth, TX</div>
+      </div>
+    </div>
 
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
-          </div>
-        </div>
+    <div class="obj" id="o-scrap">
+      <div class="scrap">
+        <p class="hand">Pharma sales, 2017</p>
+        <svg id="spark" role="img" aria-label="Average monthly sales per product, February to December 2017, between 13,960 and 16,688"></svg>
+        <p class="hand small">seasonal ARIMA on 9,600 records → Oct 19 forecast 17,438</p>
+      </div>
+    </div>
 
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Fort Worth, TX, USA</p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel:+12163702490">+1 216 370 2490</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:rahulpadwani1307@gmail.com">rahulpadwani1307@gmail.com</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf">Resume (PDF)</a></p>
-	          </div>
-          </div>
+    <a class="obj note" id="o-note" href="#contact">Open to quant research and data roles<small>Say hello →</small></a>
 
-		  <div class="container">
-			<br>
-			<br>
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>Have a<span> Question?  </span> <a href="https://forms.gle/HUt9FxVw1ME5DBQeA" class="btn btn-primary py-3 px-5">Click Here</a> </h2>
-				</div>
-			</div>
-				<br>
-					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-					  <li class="ftco-animate normal-txt">Find me on  </li>
-					  <li class="ftco-animate"><a href="https://www.youtube.com/@rahulpadwani"><span class="icon-youtube"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/rahulpadwani/"><span class="icon-linkedin"></span></a></li>  
-					  <!-- <li class="ftco-animate"><a href="https://github.com/rahulpadwani"><span class="icon-Github"></span></a></li> -->
-				      <li class="ftco-animate"><a href="https://www.instagram.com/the_rahulpadwani/"><span class="icon-instagram"></span></a></li>
-					</ul>
-				<br>
-		   </div>
-   </div>
+    <a class="obj folder" id="o-folder" href="#projects"><div><strong>10 projects</strong><span>4 new this year</span></div></a>
+
+    <a class="obj film" id="o-film" href="photography.html" aria-label="Photography and video"><div class="frames" aria-hidden="true"><i></i><i></i><i></i></div><span>photos and film · coming soon</span></a>
+
+    <p class="hint" aria-hidden="true">psst, everything on this desk moves</p>
   </div>
- </section>
+</section>
 
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="say">I turn noisy data into decisions: <mark>forecasts</mark> that plan inventory, <mark>classifiers</mark> that pick who to call, and <mark>pipelines</mark> that keep production quiet.</p>
+      <div class="facts"><span>5+ years in data</span><span>Python and SQL first</span><span>Time series</span><span>ML in production</span><span>LLM tooling</span></div>
+    </div>
+    <div class="book">
+      <span class="tag">Notebook · Bank Marketing Prediction</span>
+      <h3>Random forest nearly doubles recall on the customers who say yes</h3>
+      <div class="key"><span><span class="sw" style="background:var(--blue)"></span>Logistic regression</span><span><span class="sw" style="background:var(--orange)"></span>Random forest, 50 trees</span></div>
+      <div class="cmp" id="cmp"></div>
+      <p class="margin">13,564 test customers, only 11.7% said yes, so recall is the real test.</p>
+    </div>
+  </div>
+</section>
 
- 
-	
-    <footer class="ftco-footer ftco-section">
-		<div class="container">
-		  <div class="row">
-			<div class="col-md-12 text-center">
-  
-			  <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-	Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		  </div>
-		</div>
-	  </footer>
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Projects</h2>
+      <p class="lede">Models, AI agents and shipped products. Pick a folder, then a project.</p>
+    </div>
+    <div class="browser">
+      <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="path">~/rahul/projects/all</b><span id="count"></span></div>
+      <div class="bwrap">
+        <div class="side" id="side" role="group" aria-label="Project folders"></div>
+        <div class="list"><div class="lhead"><span>Name</span><span style="text-align:right">Key figure</span></div><div id="list"></div></div>
+        <div class="prev" id="prev" aria-live="polite"></div>
+      </div>
+    </div>
+    <noscript><p class="lede" style="margin-top:16px">Turn on JavaScript to browse projects, or see them all on <a href="https://github.com/rahulpadwani">GitHub</a>.</p></noscript>
+  </div>
+</section>
 
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Experience</h2>
+      <p class="lede">Analytics, then data science, AI engineering and data engineering.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
 
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#64ffda"/></svg></div>
+<section class="band" id="toolkit" style="padding-top:0">
+  <div class="wrap kit">
+    <div>
+      <h2 style="margin-bottom:28px">Toolkit</h2>
+      <div class="tapes" id="tapes"></div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:28px">Education</h2>
+      <div class="edu">
+        <article><span class="when">2023 – Dec 2024</span><h3>MS Computer Science</h3><p>Cleveland State University. Best Student Leader for enhancing cultural diversity on campus, and Best Student Event of the Year 2024.</p></article>
+        <article><span class="when">2016 – 2020</span><h3>BE Computer Science</h3><p>Gujarat Technological University.</p></article>
+        <article><span class="when">2020</span><h3>IEEE ICESC paper</h3><p><a href="https://ieeexplore.ieee.org/document/9156032" target="_blank" rel="noopener">Cherry Tone: Internet of Intelligent Things</a>, facial recognition on Raspberry Pi so mixed IoT devices can share data through a central server.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section class="band" id="contact" style="padding-top:0">
+  <div class="post">
+    <div>
+      <h2>Let's talk data.</h2>
+      <p class="msg">I'm looking for roles in quantitative research, trading analytics and data science. Email reaches me fastest.</p>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+    <div>
+      <div class="stamp">TX<small>Fort Worth</small></div>
+      <div class="lines">
+        <a href="mailto:rahulpadwani1307@gmail.com"><span>Email</span><span>rahulpadwani1307@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/rahulpadwani/" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/rahulpadwani</span></a>
+        <a href="https://github.com/rahulpadwani" target="_blank" rel="noopener"><span>GitHub</span><span>rahulpadwani</span></a>
+        <a href="https://www.youtube.com/@rahulpadwani" target="_blank" rel="noopener"><span>YouTube</span><span>@rahulpadwani</span></a>
+        <a href="https://docs.google.com/document/d/174cuLdbVqxCSw1tcnXIv4yCabfkHo1iKT-lNLdfbq0k/export?format=pdf" target="_blank" rel="noopener"><span>Résumé</span><span>Download PDF</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr">2026</span> Rahul Padwani. Every figure on this page comes from my own notebooks and work. · <a href="photography.html">Photography and video, coming soon</a></footer>
+<div id="tip" role="status" aria-live="polite"></div>
 
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
-    
-  </body>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const tip=$('tip');
+const showTip=(t,x,y)=>{tip.textContent=t;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,x-w/2))+'px';tip.style.top=Math.max(8,y-h-12)+'px'};
+const hideTip=()=>tip.classList.remove('on');
+
+/* terminal chart: rates computed from bank-marketing.csv in the BankMarketingPrediction repo */
+const sets={
+ month:{rows:[['J',10.1,1403,'Jan'],['F',16.6,2649,'Feb'],['M',52.0,477,'Mar'],['A',19.7,2932,'Apr'],['M',6.7,13766,'May'],['J',10.2,5341,'Jun'],['J',9.1,6895,'Jul'],['A',11.0,6247,'Aug'],['S',46.5,579,'Sep'],['O',43.8,738,'Oct'],['N',10.2,3970,'Nov'],['D',46.7,214,'Dec']],
+  title:'March converts at 52%, May at 6.7%',sub:'Term-deposit sign-ups by contact month, 45,211 bank customers',top:4},
+ age:{rows:[['<30',17.6,5273,'Under 30'],['30s',10.6,18089,'30 to 39'],['40s',9.1,11655,'40 to 49'],['50s',9.3,8410,'50 to 59'],['60+',33.6,1784,'60 and over']],
+  title:'Customers over 60 sign up at 33.6%',sub:'Term-deposit sign-ups by age group, 45,211 bank customers',top:2}
+};
+const MAX=60;
+function show(k){
+ const s=sets[k],hi=[...s.rows].sort((a,b)=>b[1]-a[1]).slice(0,s.top).map(r=>r[3]);
+ $('cols').innerHTML=s.rows.map(r=>'<div class="col'+(hi.includes(r[3])?' hi':'')+'" data-tip="'+r[3]+': '+r[1].toFixed(1)+'% signed up, of '+fmt(r[2])+' calls"><b>'+Math.round(r[1])+'</b><i style="height:'+(r[1]/MAX*100)+'%"></i></div>').join('')+'<div class="base" style="bottom:'+(11.7/MAX*100)+'%"><span>avg 11.7%</span></div>';
+ $('labs').innerHTML=s.rows.map(r=>'<span>'+r[0].replace('<','&lt;')+'</span>').join('');
+ $('w-title').textContent=s.title;$('w-sub').textContent=s.sub;
+ $('by-month').setAttribute('aria-pressed',k=='month');$('by-age').setAttribute('aria-pressed',k=='age');
+}
+$('by-month').addEventListener('click',()=>show('month'));
+$('by-age').addEventListener('click',()=>show('age'));
+$('cols').addEventListener('pointermove',e=>{const c=e.target.closest('.col');c?showTip(c.dataset.tip,e.clientX,c.getBoundingClientRect().top+16):hideTip()});
+$('cols').addEventListener('pointerleave',hideTip);
+show('month');
+
+/* forecast sketch: 2017 monthly means printed in the forecasting notebook */
+const sales=[['Feb',15034],['Mar',16419],['Apr',14275],['May',16688],['Jun',15058],['Jul',14200],['Aug',16127],['Sep',14212],['Oct',15422],['Nov',15305],['Dec',13960]];
+const svg=$('spark');
+function draw(){
+ const W=svg.clientWidth||300,H=130,p=10,lo=13600,hi=17000;
+ const x=i=>p+i*(W-2*p)/(sales.length-1),y=v=>p+(hi-v)/(hi-lo)*(H-2*p-14);
+ const pts=sales.map((d,i)=>x(i).toFixed(1)+','+y(d[1]).toFixed(1)).join(' ');
+ let g='<polyline points="'+pts+'" fill="none" stroke="#2457d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+ sales.forEach((d,i)=>{g+='<circle cx="'+x(i)+'" cy="'+y(d[1])+'" r="3.5" fill="#fdfcf8" stroke="#2457d6" stroke-width="2"><title>'+d[0]+' 2017: '+fmt(d[1])+'</title></circle>';if(i%2==0)g+='<text x="'+x(i)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="#625c52" font-family="Geist,sans-serif">'+d[0]+'</text>'});
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* notebook comparison: classification_report outputs in BankMarketPredictionbyRahul.ipynb */
+const cmp=[['Accuracy',.89,.90],['Precision, yes',.60,.64],['Recall, yes',.20,.37],['F1, yes',.30,.47]];
+$('cmp').innerHTML=cmp.map(r=>'<div class="cmp-row"><span>'+r[0]+'</span><div class="trk" aria-label="Logistic regression '+r[1].toFixed(2)+'"><i style="width:'+r[1]*85+'%"></i><b>'+r[1].toFixed(2)+'</b></div><div class="trk rf" aria-label="Random forest '+r[2].toFixed(2)+'"><i style="width:'+r[2]*85+'%"></i><b>'+r[2].toFixed(2)+'</b></div></div>').join('');
+
+/* draggable desk objects (desktop, fine pointer only) */
+const canDrag=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)');
+let z=10;
+document.querySelectorAll('.obj').forEach(o=>{
+ let sx=0,sy=0,bx=0,by=0,moved=false,id=null;
+ o.addEventListener('pointerdown',e=>{
+  if(!canDrag.matches||e.button!==0||e.target.closest('button'))return;
+  id=e.pointerId;moved=false;sx=e.clientX;sy=e.clientY;
+  bx=parseFloat(o.style.getPropertyValue('--dx'))||0;by=parseFloat(o.style.getPropertyValue('--dy'))||0;
+  o.style.zIndex=++z;
+ });
+ o.addEventListener('pointermove',e=>{
+  if(e.pointerId!==id)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)<5)return;
+  if(!moved){moved=true;o.setPointerCapture(id);o.classList.add('dragging')}
+  o.style.setProperty('--dx',bx+dx+'px');o.style.setProperty('--dy',by+dy+'px');
+ });
+ const end=e=>{if(e.pointerId!==id)return;id=null;o.classList.remove('dragging')};
+ o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end);
+ o.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+});
+
+/* projects: facts from each repo README and the previous site */
+const P=[
+ {n:'Orbit',k:'product',nw:1,d:'A task manager that turns priorities into floating, physics-driven bubbles. Team workspaces with invite links, voice commands for hands-free tasks, presentation mode, cross-device sync and a native iPhone app.',m:['Live','web app and iPhone app'],s:['Next.js','TypeScript','Clerk','Neon Postgres','Framer Motion','Expo'],l:[['Open the app','https://orbitspace.space/'],['Code','https://github.com/rahulpadwani/Orbit']]},
+ {n:'FMClip',k:'product',nw:1,d:'A small macOS app that converts the clipboard between FileMaker objects and plain XML, so scripts, fields and layouts move between FileMaker, code editors and AI tools.',m:['7','FileMaker object types supported'],s:['Swift','SwiftUI','macOS','XML'],l:[['Code','https://github.com/rahulpadwani/FMClip']]},
+ {n:'Spidey Sense',k:'ai',nw:1,d:'An AI research analyst in a Chrome extension. Scans a page for summaries, key takeaways and charts built from the article\u2019s statistics, maps research sessions, and translates into 20+ languages.',m:['5','Google AI APIs, with Gemini fallback'],s:['JavaScript','Chrome AI','Gemini','Chart.js'],l:[['Code','https://github.com/rahulpadwani/Spidey-Sense']]},
+ {n:'Pluto AI',k:'ai',nw:1,d:'A multi-modal NVIDIA Nemotron agent for accessibility. Turns complex input into clear checklists, focused summaries and decoded text in real time, easing cognitive load for people with dyslexia or ADHD.',m:['Real time','inference through NVIDIA NIM'],s:['Python','Nemotron','NIM','LLM agents'],l:[['Code','https://github.com/rahulpadwani/Pluto-AI']]},
+ {n:'Bank Marketing Prediction',k:'quant',d:'EDA, feature selection with RFE, p-values and VIF, and classification models that predict which customers subscribe to a term deposit, so campaigns call the right people.',m:['90.5%','10-fold CV accuracy, random forest'],s:['Python','scikit-learn','Pandas','Seaborn'],l:[['Notebook','https://github.com/rahulpadwani/BankMarketingPrediction/blob/master/BankMarketPredictionbyRahul.ipynb']]},
+ {n:'Pharma Sales Forecasting',k:'quant',d:'Monthly demand forecasting across pharmaceutical products with seasonal ARIMA, after stationarity testing and gap filling, to plan inventory and supply.',m:['17,438','Oct 2019 average sales forecast'],s:['Python','SARIMAX','Statistics','Time series'],l:[['Notebook','https://github.com/rahulpadwani/Time-Series-Forcasting-Arima-Model/blob/master/Pharma%20Product%20Sales%20Forcasting%20-%20Solution%20.ipynb']]},
+ {n:'Credit Card Financial Dashboard',k:'quant',d:'An interactive Power BI dashboard on revenue, customer behaviour and spending trends, built on SQL and DAX.',m:['BI','revenue and spend analytics'],s:['Power BI','SQL','DAX'],l:[['Report','https://github.com/rahulpadwani/Credit_card_Fin_dashboard/blob/main/ccreport.pdf'],['Code','https://github.com/rahulpadwani/Credit_card_Fin_dashboard/tree/main']]},
+ {n:'Exploding Kittens: Arcade Edition',k:'ai',d:'A Python and Pygame take on Exploding Kittens with AI bots powered by Gemini, custom animation logic and a neon retro-arcade interface.',m:['Gemini','powered opponent bots'],s:['Python','Pygame','Gemini'],l:[['Devpost','https://devpost.com/software/exploding-kittens-arcade-edition']]},
+ {n:'Cherry Tone',k:'research',d:'Internet of Intelligent Things: facial recognition on Raspberry Pi with a central server, letting different IoT devices share data and complete tasks together.',m:['IEEE','ICESC 2020 publication'],s:['Python','Raspberry Pi','IoT','Computer vision'],l:[['Paper','https://ieeexplore.ieee.org/document/9156032'],['Code','https://github.com/rahulpadwani/IOIT']]},
+ {n:'Text-to-Image with Stable Diffusion',k:'research',d:'A text-to-image generation system in Python using Stable Diffusion for high-quality image synthesis from written prompts.',m:['GenAI','diffusion image synthesis'],s:['Python','Stable Diffusion','Deep learning'],l:[['Code','https://github.com/rahulpadwani/Text-to-Image-Stable-diffusion-Project']]}
+];
+const F=[['all','All projects'],['new','New'],['quant','Quant and ML'],['ai','AI agents'],['product','Products'],['research','Research']];
+const KL={quant:'Quant and ML',ai:'AI agent',product:'Product',research:'Research'};
+let folder='all',sel=0;
+const inF=(p,f)=>f=='all'||(f=='new'?p.nw:p.k==f);
+function side(){$('side').innerHTML=F.map(f=>'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]==folder)+'"><span>'+f[1]+'</span><em>'+P.filter(p=>inF(p,f[0])).length+'</em></button>').join('')}
+function list(){
+ const items=P.map((p,i)=>[p,i]).filter(([p])=>inF(p,folder));
+ if(!items.some(([,i])=>i==sel))sel=items[0][1];
+ $('list').innerHTML=items.map(([p,i])=>'<button type="button" class="item" data-i="'+i+'" aria-pressed="'+(i==sel)+'"><span><strong><span>'+p.n+'</span>'+(p.nw?'<i class="new">New</i>':'')+'</strong><small>'+KL[p.k]+'</small></span><code>'+p.m[0]+'</code></button>').join('');
+ $('path').textContent='~/rahul/projects/'+folder;$('count').textContent=items.length+' items';
+ prev();
+}
+function prev(){
+ const p=P[sel];
+ $('prev').innerHTML='<span class="kind">'+KL[p.k]+(p.nw?' · New':'')+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="fig"><strong>'+p.m[0]+'</strong><span>'+p.m[1]+'</span></div><div class="stack">'+p.s.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="links">'+p.l.map(a=>'<a href="'+a[1]+'" target="_blank" rel="noopener">'+a[0]+'</a>').join('')+'</div>';
+}
+$('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;folder=b.dataset.f;side();list()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;sel=+b.dataset.i;document.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed',x===b));prev()});
+side();list();
+addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({Project:p.n,Type:KL[p.k],About:p.d,Figure:p.m.join(' '),Stack:p.s.join(', '),Links:p.l.map(a=>a[1]).join(' ')}))));
+
+/* experience */
+const R=[
+ {r:'Data Engineer',c:'Williams Signal · Fort Worth, TX',w:'Mar 2026 – now',now:1,t:'-1deg',p:['Built and managed <b>API integrations for payroll portals</b> in FileMaker, plus front-end and back-end internal upgrades.','Shipped a <b>secure internal AI tool</b> with usage restrictions that keep it within company policy.','Led a launch campaign for a new academy that reached <b>20K+ organic impressions in 3 days</b>.']},
+ {r:'AI Engineer',c:'Techsara Solutions · Frisco, TX',w:'Jan – Mar 2026',t:'1.2deg',p:['Owned the lifecycle of <b>production telecom AI</b> with LLMs, RAG, FastAPI and AWS.','Designed <b>monitoring for AI performance</b> that tied models to gains in efficiency and customer experience.']},
+ {r:'Data Scientist',c:'Quest Consulting · Dallas, TX',w:'Feb 2025 – Jan 2026',t:'-.8deg',p:['Deployed predictive models with Docker and Apache Airflow, cutting <b>production errors by 75%</b>.','Built Power BI dashboards from model insights that helped lift <b>customer retention by 22%</b>.']},
+ {r:'Social Media Analyst',c:'Cleveland State Global · Cleveland, OH',w:'May 2023 – Dec 2024',t:'1deg',p:['Built logistic regression and neural network models on event data, raising <b>participation by 67%</b>.','Produced <b>80+ video features</b> on campus events, lifting marketing engagement by 70%.']}
+];
+$('cards').innerHTML=R.map(o=>'<article class="card'+(o.now?' now':'')+'" style="--r:'+o.t+'"><span class="when">'+o.w+'</span><h3>'+o.r+'</h3><p class="at">'+o.c+'</p><ul>'+o.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></article>').join('');
+
+/* toolkit tapes */
+const T=[['Modelling','Python','R','scikit-learn','Logistic regression','Random forest','Neural networks','ARIMA / SARIMAX'],['Data engineering','SQL','Apache Airflow','Docker','AWS','FastAPI','API integrations'],['AI','LLMs','RAG','Gemini','NVIDIA NIM','Stable Diffusion'],['Analytics','Power BI','Tableau','DAX','Excel','Statistics'],['Building','React','Next.js','SwiftUI','Git','Postman'],['Ways of working','Agile','Scrum','Lean Six Sigma']];
+const tilt=['-1.5deg','1deg','-.5deg','1.5deg','.5deg','-1deg'];
+$('tapes').innerHTML=T.map(g=>'<div><h3>'+g[0]+'</h3><p>'+g.slice(1).map((x,i)=>'<span style="--t:'+tilt[(i+g[0].length)%6]+'">'+x+'</span>').join('')+'</p></div>').join('');
+
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
 </html>
